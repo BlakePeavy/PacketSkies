@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Packet Skies — Network Traffic as Planes</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <canvas id="sky"></canvas>
+
+  <!-- Top bar -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">✈</span>
+      <div>
+        <h1>Packet Skies</h1>
+        <span id="mode-badge" class="badge">connecting…</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span id="stat-pps">0</span><label>pkt/s</label></div>
+      <div class="stat"><span id="stat-total">0</span><label>packets</label></div>
+      <div class="stat"><span id="stat-air">0</span><label>in air</label></div>
+      <div class="stat"><span id="stat-held">0</span><label>held</label></div>
+      <div class="stat"><span id="stat-bytes">0 B</span><label>traffic</label></div>
+      <div class="stat"><span id="stat-clock">☀ 12:00</span><label>sky time</label></div>
+    </div>
+    <div class="controls">
+      <button id="btn-pause" title="Pause / resume spawning">⏸ Pause</button>
+      <button id="btn-lanes" class="active" title="Show / hide flight lanes">⤡ Lanes</button>
+      <button id="btn-clear" title="Clear the sky">✦ Clear</button>
+      <label class="slider">Speed
+        <input id="speed" type="range" min="0.3" max="3" step="0.1" value="1" />
+      </label>
+    </div>
+  </header>
+
+  <!-- Legend / filter -->
+  <aside id="legend">
+    <h2>Flight Manifest</h2>
+    <p class="hint">Click a plane to inspect its packet. Toggle to filter.</p>
+    <ul id="legend-list"></ul>
+  </aside>
+
+  <!-- Detail panel -->
+  <section id="detail" class="hidden">
+    <button id="detail-close" aria-label="Close">×</button>
+    <h2>✈ Flight Record</h2>
+    <div id="detail-body"></div>
+  </section>
+
+  <div id="hovertip" class="hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
